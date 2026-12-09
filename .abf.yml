@@ -8,7 +8,6 @@ sources:
   fortune-it-1.51.tar.bz2: c1a5cf08c13220d81f33b0fdcfc9fd3843605b69
   fortune-kotowaza.README.bz2: 511b12a0433ad14c19b98a4d6cb17e60d9dc21ae
   fortune-kotowaza.bz2: 00acbaf9a53ed054812c07b6648d1014867b4377
-  fortune-mod-1.99.1.tar.bz2: 356409474034f5c1ef6d5659048331c3ed4bd924
   fortune-msg-id.tar.bz2: 9c5cf6791d48f46fa6bf7d2e23bccec3deb8a42a
   fortune-proverbs-gaeilge.bz2: c424c77bdc71b7b0d25d29bf7bfa694a97e3fb5c
   fortune-wa-spots.txt.bz2: d66b2c8a5f593fc509a2ad07a8350a8d8244f700
@@ -17,4 +16,4 @@ sources:
   fortunes.txt.bz2: 1d9d873fd71575656b86c2f03f5ce6da59a3846d
   glp.txt.bz2: c6b169c0128d3ab703567a2a7fb9fb0bcab6bbc9
   MS-FORTUNES.bz2: 760b9a74f970b0d1243d85931b4091a9837bf750
-  fortune-mod-2.6.2.tar.gz: 40380de5648229195f59c6e5aebe786136d0c57d
+  fortune-mod-3.26.1.tar.xz: 497153ae853f65ca6718e918bd4e4cfdbd74af19

@@ -6,14 +6,13 @@ Summary(fi):	Paranneltu fortnue-ohjelma
 Summary(fr):	Programme fortune cookie avec correction de bugs
 Summary(tr):	Rasgele, minik, sevimli mesajlar görüntüler
 Name:		fortune-mod
-Version:	2.6.2
-Release:	2
+Version:	3.26.1
+Release:	1
 License:	BSD
 Group:		Toys
 # Sources of the program
 Url:		https://www.shlomifish.org/open-source/projects/fortune-mod/
-Source0:	https://github.com/shlomif/fortune-mod/archive/fortune-mod-%{version}.tar.gz
-Source100:	https://bitbucket.org/shlomif/shlomif-cmake-modules/raw/8f5acb6450c1a332cd95659c8de3df54d1d9d9a4/shlomif-cmake-modules/Shlomif_Common.cmake
+Source0:	https://www.shlomifish.org/open-source/projects/fortune-mod/arcs/fortune-mod-%{version}.tar.xz
 # sources of fortune data files
 # when no URL is given it is because the data files are not on the internet.
 # they are either personal data I've collected myself trough the years;
@@ -38,7 +37,15 @@ Source17:	fortune-msg-id.tar.bz2
 Source18:	ftp://sunsite.unc.edu/pub/Linux/games/amusement/fortune-cs-1.2.4.tar.bz2
 Source19:	ftp://sunsite.unc.edu/pub/Linux/games/amusement/fortunes-hu-0.1.tar.bz2
 BuildRequires:	recode-devel recode
-BuildRequires:	cmake ninja
+BuildRequires:	cmake
+BuildRequires:	ninja
+BuildRequires:	perl
+BuildRequires:	perl(Path::Tiny)
+BuildSystem:	cmake
+BuildOption:	-DLOCALDIR=%{_gamesdatadir}/fortunes
+BuildOption:	-DLOCALODIR=%{_gamesdatadir}/fortunes/off
+BuildOption:	-DCOOKIEDIR=%{_gamesdatadir}/fortunes
+BuildOption:	-DOCOOKIEDIR=%{_gamesdatadir}/fortunes/off
 
 %description
 Fortune-mod contains the ever-popular fortune program. Want a little
@@ -96,24 +103,11 @@ eğlenceli bir metni görüntüleyecektir. Aşırı bilimsel ve yararlı bir
 uygulama olmamasına karşın kullanıcıların her sisteme bağlanışında
 değişik bir mesajla karşılaşmalarını sağlar.
 
-%prep
-echo %{_gamesdatadir}
-%autosetup -p1 -n %{name}-%{name}-%{version}/%{name}
-cp %{S:100} cmake/
-%cmake \
-	-G Ninja
+%prep -a
+# The release tarball already contains the generated man pages.
+perl -pi -e 's/^(    die "missing --src-dir".*)$/$1\n    return if -s "\$CMAKE_CURRENT_SOURCE_DIR\/\$subdir\/\$dest_basename.man";/' util/FortuneMod/ManPage/Generate/App.pm
 
-%build
-%ninja_build -C build
-
-%install
-%ninja_install -C build
-
-# "LOCAL" means "LOCAL", not "contains all prebuilt stuff"...
-mkdir -p %{buildroot}%{_gamesdatadir}
-mv %{buildroot}%{_prefix}/local/share/games/fortunes %{buildroot}%{_gamesdatadir}
-mkdir -p %{buildroot}%{_prefix}/local/share/games/fortunes/off
-
+%install -a
 # extra english fortunes
 mkdir -p en
 mkdir -p doc/en
@@ -241,7 +235,7 @@ rm -rf %{buildroot}%{_gamesdatadir}/fortunes/off
     cd %{buildroot}%{_gamesdatadir}/fortunes/
     find * -name "*.dat" | xargs rm
     for i in `find * -type f` ; do
-        %{buildroot}%{_sbindir}/strfile $i
+        %{buildroot}%{_bindir}/strfile $i
     done
 )
 
@@ -262,10 +256,9 @@ sed -i -e 's!%{buildroot}!!' %{buildroot}%{_mandir}/man6/*
 %lang(ja) %doc doc/ja
 #%lang(wa) %doc doc/wa
 %{_bindir}/rot
-%{_sbindir}/strfile
-%{_sbindir}/unstr
-%attr(755,root,root)%{_gamesbindir}/fortune
-%attr(755,root,root)%{_prefix}/local/share/games/fortunes
+%{_bindir}/strfile
+%{_bindir}/unstr
+%{_gamesbindir}/fortune
 %lang(cs) %{_gamesdatadir}/fortunes/cs
 %lang(es) %{_gamesdatadir}/fortunes/es
 %lang(fr) %{_gamesdatadir}/fortunes/fr
@@ -296,7 +289,6 @@ sed -i -e 's!%{buildroot}!!' %{buildroot}%{_mandir}/man6/*
 %{_gamesdatadir}/fortunes/knghtbrd
 %{_gamesdatadir}/fortunes/law
 %{_gamesdatadir}/fortunes/linux
-%{_gamesdatadir}/fortunes/linuxcookie
 %{_gamesdatadir}/fortunes/literature
 %{_gamesdatadir}/fortunes/love
 %{_gamesdatadir}/fortunes/magic
@@ -312,11 +304,14 @@ sed -i -e 's!%{buildroot}!!' %{buildroot}%{_mandir}/man6/*
 %{_gamesdatadir}/fortunes/politics
 %{_gamesdatadir}/fortunes/pratchett
 %{_gamesdatadir}/fortunes/riddles
+%{_gamesdatadir}/fortunes/rules-of-acquisition
+%{_gamesdatadir}/fortunes/shlomif-fav
 %{_gamesdatadir}/fortunes/science
 %{_gamesdatadir}/fortunes/songs-poems
 %{_gamesdatadir}/fortunes/sports
 %{_gamesdatadir}/fortunes/startrek
 %{_gamesdatadir}/fortunes/tao
+%{_gamesdatadir}/fortunes/the-x-files-taglines
 %{_gamesdatadir}/fortunes/translate-me
 %{_gamesdatadir}/fortunes/wisdom
 %{_gamesdatadir}/fortunes/work
